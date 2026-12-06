@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dijital İkiz Bakım Paneli</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+<div>
+<span class="badge">Temsili prototip · simüle veri, gerçek sonuç değildir</span>
+<h1>Dijital İkiz Bakım Paneli</h1>
+<p class="sub">Motor/fan test düzeneği · <span id="clock">Gün 1, 08:00</span></p>
+</div>
+<div class="ctrl" role="group" aria-label="Simülasyon kontrolleri">
+<button id="bFast" type="button">Hızlandır ×5</button>
+<button id="bFix" type="button">Arızalı parçayı değiştir</button>
+<button id="bReset" type="button">Sıfırla</button>
+</div>
+</header>
+
+<main class="hero">
+<section class="card twin">
+<div class="lab"><h2>Makinenin dijital ikizi</h2><span>Bir parçaya tıklayın</span></div>
+<svg id="twin" viewBox="0 80 960 305" role="img" aria-label="Elektrik motoru, mil, ön ve arka rulman ve fandan oluşan makinenin canlı çizimi; her parçanın rengi sağlık durumunu gösterir">
+<defs>
+<linearGradient id="gMotor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F86C9"/><stop offset=".5" stop-color="#3D5AAE"/><stop offset="1" stop-color="#2A3F80"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4E7EE"/><stop offset=".5" stop-color="#A9B0C0"/><stop offset="1" stop-color="#7C8396"/></linearGradient>
+<linearGradient id="gHouse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9CEDA"/><stop offset="1" stop-color="#8B92A6"/></linearGradient>
+<radialGradient id="gHeat"><stop offset="0" stop-color="#FF4D3A" stop-opacity=".85"/><stop offset="1" stop-color="#FF4D3A" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="480" cy="334" rx="430" ry="14" class="shadow"/>
+<g id="machine">
+<rect x="60" y="300" width="840" height="26" rx="6" fill="url(#gHouse)"/>
+<rect x="110" y="282" width="40" height="22" rx="4" fill="#5A6273"/><rect x="290" y="282" width="40" height="22" rx="4" fill="#5A6273"/>
+<rect x="90" y="140" width="260" height="146" rx="26" fill="url(#gMotor)"/>
+<g stroke="#2A3F80" stroke-width="3" opacity=".55"><line x1="120" y1="152" x2="120" y2="274"/><line x1="150" y1="148" x2="150" y2="278"/><line x1="180" y1="148" x2="180" y2="278"/><line x1="210" y1="148" x2="210" y2="278"/><line x1="240" y1="148" x2="240" y2="278"/><line x1="270" y1="148" x2="270" y2="278"/><line x1="300" y1="152" x2="300" y2="274"/></g>
+<rect x="190" y="116" width="70" height="30" rx="6" fill="#2A3F80"/>
+<rect x="344" y="168" width="30" height="104" rx="8" fill="#2A3F80"/>
+<rect x="370" y="211" width="450" height="18" rx="5" fill="url(#gSteel)"/>
+<g id="cA" class="comp" tabindex="0" role="button" aria-label="Ön rulman">
+<circle id="hA" cx="445" cy="220" r="80" fill="url(#gHeat)" opacity="0"/>
+<rect x="408" y="186" width="74" height="118" rx="12" fill="url(#gHouse)"/>
+<circle cx="445" cy="220" r="34" fill="#5A6273"/>
+<circle id="sA" cx="445" cy="220" r="26" class="ring"/>
+<circle cx="445" cy="220" r="10" fill="url(#gSteel)"/>
+</g>
+<g id="cB" class="comp" tabindex="0" role="button" aria-label="Arka rulman">
+<circle id="hB" cx="655" cy="220" r="80" fill="url(#gHeat)" opacity="0"/>
+<rect x="618" y="186" width="74" height="118" rx="12" fill="url(#gHouse)"/>
+<circle cx="655" cy="220" r="34" fill="#5A6273"/>
+<circle id="sB" cx="655" cy="220" r="26" class="ring"/>
+<circle cx="655" cy="220" r="10" fill="url(#gSteel)"/>
+</g>
+<g id="cF" class="comp" tabindex="0" role="button" aria-label="Fan">
+<rect x="818" y="230" width="24" height="74" rx="4" fill="url(#gHouse)"/>
+<circle id="sF" cx="830" cy="220" r="92" class="guard"/>
+<g id="fan"><ellipse cx="830" cy="172" rx="16" ry="44" class="blade"/><ellipse cx="830" cy="268" rx="16" ry="44" class="blade"/><ellipse cx="782" cy="220" rx="44" ry="16" class="blade"/><ellipse cx="878" cy="220" rx="44" ry="16" class="blade"/></g>
+<circle cx="830" cy="220" r="18" fill="#3A4152"/>
+</g>
+<g id="node">
+<rect x="421" y="150" width="48" height="34" rx="5" fill="#1A1F36"/>
+<rect x="428" y="158" width="34" height="18" rx="2" fill="#2B54C9"/>
+<line x1="462" y1="150" x2="474" y2="124" stroke="#1A1F36" stroke-width="3"/><circle cx="474" cy="122" r="4" fill="#F4A261"/>
+<circle id="led" cx="434" cy="155" r="3" fill="#5CCB8A"/>
+</g>
+</g>
+<g class="lbl">
+<text x="220" y="100" text-anchor="middle">Elektrik motoru</text>
+<text x="520" y="110">Sensör düğümü (ESP32)</text>
+<line x1="516" y1="105" x2="476" y2="128" class="lead"/>
+<text x="445" y="370" text-anchor="middle" id="tA">Ön rulman</text>
+<text x="655" y="370" text-anchor="middle" id="tB">Arka rulman</text>
+<text x="830" y="370" text-anchor="middle" id="tF">Fan</text>
+<text x="220" y="370" text-anchor="middle" class="mute">Motor · sağlıklı</text>
+</g>
+</svg>
+<div class="faults" role="group" aria-label="Arıza senaryoları">
+<span>Arıza ekle:</span>
+<button type="button" data-c="a">Ön rulman</button>
+<button type="button" data-c="b">Arka rulman</button>
+<button type="button" data-c="f">Fan dengesizliği</button>
+</div>
+<p class="detail" id="detail">Seçili parça: Ön rulman</p>
+</section>
+
+<aside class="card dec" id="dec">
+<p class="tag">Önerilen bakım kararı</p>
+<h2 id="dTitle">İzlemeye devam</h2>
+<p id="dWhy">Makine normal çalışıyor.</p>
+<div class="money">
+<div><p>Müdahale edilmezse beklenen kayıp</p><b id="mWait">0 TL</b></div>
+<div><p>Planlı müdahale maliyeti</p><b id="mPlan">0 TL</b></div>
+</div>
+<div class="rul">
+<p class="tag">En riskli parçanın kalan ömrü (%90 aralık)</p>
+<b id="rText" class="rtext">–</b>
+<div class="rulbar"><i id="rBand"></i><u id="rLead"></u></div>
+<div class="rulax"><span>0 gün</span><span>turuncu çizgi: tedarik süresi</span><span>90 gün</span></div>
+</div>
+</aside>
+</main>
+
+<section class="mid">
+<div class="card">
+<div class="lab"><h2>Titreşim sinyali (ivmeölçer)</h2><span>canlı · g</span></div>
+<div class="fig"><canvas id="cv"></canvas></div>
+</div>
+<div class="kpis">
+<div class="card kpi"><p>Titreşim (RMS)</p><b id="kRms">0,00 g</b></div>
+<div class="card kpi"><p>En sıcak rulman</p><b id="kTemp">0 °C</b></div>
+<div class="card kpi"><p>Anomali skoru</p><b id="kScore">0,00</b><div class="meter"><i id="mScore"></i></div></div>
+</div>
+</section>
+
+<section class="low">
+<div class="card">
+<h2 class="h">İşletme maliyet girdileri (TL)</h2>
+<form class="form" id="f">
+<label>Planlı değişim maliyeti<input id="iPlan" type="number" min="0" step="500" value="8000"></label>
+<label>Arıza sonrası değişim maliyeti<input id="iFail" type="number" min="0" step="500" value="40000"></label>
+<label>Saatlik duruş maliyeti<input id="iHour" type="number" min="0" step="500" value="5000"></label>
+<label>Arızada duruş süresi (saat)<input id="iDown" type="number" min="0" step="1" value="16"></label>
+<label>Parça tedarik süresi (gün)<input id="iLead" type="number" min="1" max="60" step="1" value="7"></label>
+</form>
+<p class="note">Örnek değerlerdir; gerçek sistemde işletme yetkilisinden alınır. Değiştirince karar anında güncellenir.</p>
+</div>
+<div class="card">
+<h2 class="h">Teknisyen bildirimleri</h2>
+<ul class="log" id="log"></ul>
+<p class="note">Bildirimler temsilidir; gerçek modülde her öneri bakım kılavuzundaki ilgili bölüme atıf yapar.</p>
+</div>
+</section>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
