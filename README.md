@@ -1,5 +1,8 @@
 # Dijital İkiz Bakım Paneli (Temsili Prototip)
 
+▶️ Canlı demoyu aç
+https://tugba250.github.io/ariza-ongoru-paneli/
+
 **Yapay Zekâ Destekli Arıza Öngörü ve Finansal Etki Analizi Platformu** projesinin web panelini tanıtan etkileşimli bir demodur. Proje, TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeleri Destekleme Programı (2026 Yılı 1. Dönem) kapsamında hazırlanan araştırma önerisine dayanır.
 
 > ⚠️ **Not:** Bu demo **simüle veri** kullanır ve gerçek bir ölçüm ya da model sonucu değildir. Platformun nasıl çalışacağını göstermek için hazırlanmış temsili bir prototiptir. Gerçek prototip, projenin 12 aylık iş planının çıktısıdır.
